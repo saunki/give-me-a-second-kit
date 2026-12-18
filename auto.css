@@ -48,12 +48,16 @@ h2 .stp{margin-left:auto;font-style:normal;background:var(--blue-l);color:#1B3E8
 .rv-on .rv-card>*:not(.rv-glow){opacity:0}
 .rv-on .rv-card.in>*:not(.rv-glow){animation:rvKid .55s var(--eo) calc(var(--d,0s) + .34s + var(--i,0) * .07s) both}
 .rv-on .rv-card.in>.tile,.rv-on .rv-card.in>.num{animation-name:rvPop}
-.rv-glow{position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;opacity:0;transform-origin:left center;
-  background:linear-gradient(90deg,var(--c) 0%,color-mix(in srgb,var(--c) 40%,#fff) 40%,rgba(255,255,255,0) 100%)}
-.rv-on .rv-card.in>.rv-glow{animation:rvGlow .85s var(--eio) var(--d,0s) both}
-@keyframes rvUp{from{opacity:0;transform:translateY(22px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes rvCard{from{opacity:0;transform:translateY(28px) scale(.965);filter:blur(14px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes rvKid{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes rvPop{from{opacity:0;transform:scale(.55);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes rvGlow{0%{opacity:.9;transform:scaleX(1)}30%{opacity:.9;transform:scaleX(1)}100%{opacity:0;transform:scaleX(.06)}}
+.rv-glow{position:absolute;inset:0;z-index:3;border-radius:var(--rr,22px);pointer-events:none;opacity:0;
+  clip-path:inset(0 0 0 0 round var(--rr,22px));
+  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,color-mix(in srgb,var(--c) 55%,#fff) 14%,var(--c) 25%,color-mix(in srgb,var(--c) 35%,#fff) 45%,rgba(255,255,255,0) 75%) 0 0/200% 100% no-repeat}
+.rv-on .rv-card.in>.rv-glow{animation:rvGlowMove .8s var(--eo) var(--d,0s) both,rvGlowOut .85s var(--eio) var(--d,0s) both}
+@keyframes rvUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes rvCard{from{opacity:0;transform:translateY(28px) scale(.965)}to{opacity:1;transform:none}}
+@keyframes rvKid{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes rvPop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+/* colour peak starts in the middle of the card and travels left from the first frame */
+@keyframes rvGlowMove{from{background-position:0% 0}to{background-position:50% 0}}
+/* the colour pulls back to the left edge inside the card's rounded shape, then fades */
+@keyframes rvGlowOut{from{opacity:.95;clip-path:inset(0 0 0 0 round var(--rr,22px))}to{opacity:0;clip-path:inset(0 88% 0 0 round var(--rr,22px))}}
 @media (prefers-reduced-motion:reduce){.rv-on .rv,.rv-on .rv-card>*{opacity:1!important;animation:none!important}.rv-glow{display:none}}

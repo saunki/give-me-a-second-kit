@@ -19,6 +19,7 @@
     var col = tile ? tile.getAttribute('stroke').toUpperCase() : '';
     if (!col || GREYS.indexOf(col) > -1) col = DOTS[cycle++ % DOTS.length];
     c.style.setProperty('--c', col);
+    c.style.setProperty('--rr', getComputedStyle(c).borderTopLeftRadius || '22px');
     c.classList.add('rv', 'rv-card');
     var kids = [].slice.call(c.children);
     var glow = document.createElement('i');
