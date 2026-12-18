@@ -60,3 +60,6 @@ h2 .stp{margin-left:auto;font-style:normal;background:var(--blue-l);color:#1B3E8
 @keyframes rvGlowMove{from{background-position:0% 0}to{background-position:100% 0}}
 @keyframes rvGlowFade{from{opacity:.95}to{opacity:0}}
 @media (prefers-reduced-motion:reduce){.rv-on .rv,.rv-on .rv-card>*{opacity:1!important;animation:none!important}.rv-glow{display:none}}
+
+/* video message: same size as the master film */
+.msg{max-width:480px}
