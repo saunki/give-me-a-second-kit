@@ -38,3 +38,22 @@ h2 .stp{margin-left:auto;font-style:normal;background:var(--blue-l);color:#1B3E8
   .pipe .side{flex:1 1 100%;align-items:flex-start;padding-left:72px}
   .pipe .tools,.gate{justify-content:flex-start;text-align:left}
 }
+
+/* scroll reveals (see reveal.js). Expo Out for arrivals, Expo In-Out for the colour pulling back. */
+:root{--eo:cubic-bezier(.16,1,.3,1);--eio:cubic-bezier(.87,0,.13,1)}
+.rv-on .rv{opacity:0}
+.rv-on .rv-plain.in{animation:rvUp .7s var(--eo) var(--d,0s) both}
+.rv-on .rv-card{position:relative}
+.rv-on .rv-card.in{animation:rvCard .6s var(--eo) var(--d,0s) both}
+.rv-on .rv-card>*:not(.rv-glow){opacity:0}
+.rv-on .rv-card.in>*:not(.rv-glow){animation:rvKid .55s var(--eo) calc(var(--d,0s) + .34s + var(--i,0) * .07s) both}
+.rv-on .rv-card.in>.tile,.rv-on .rv-card.in>.num{animation-name:rvPop}
+.rv-glow{position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;opacity:0;transform-origin:left center;
+  background:linear-gradient(90deg,var(--c) 0%,color-mix(in srgb,var(--c) 40%,#fff) 40%,rgba(255,255,255,0) 100%)}
+.rv-on .rv-card.in>.rv-glow{animation:rvGlow .85s var(--eio) var(--d,0s) both}
+@keyframes rvUp{from{opacity:0;transform:translateY(22px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes rvCard{from{opacity:0;transform:translateY(28px) scale(.965);filter:blur(14px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes rvKid{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes rvPop{from{opacity:0;transform:scale(.55);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes rvGlow{0%{opacity:.9;transform:scaleX(1)}30%{opacity:.9;transform:scaleX(1)}100%{opacity:0;transform:scaleX(.06)}}
+@media (prefers-reduced-motion:reduce){.rv-on .rv,.rv-on .rv-card>*{opacity:1!important;animation:none!important}.rv-glow{display:none}}
