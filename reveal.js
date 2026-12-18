@@ -29,7 +29,7 @@
   });
 
   // everything else: plain reveal (never inside a card or a timeline beat)
-  var PLAIN = 'h2, .bubble, .ai, .greet, .note, .hyp, .legend, .btn, .media, .beat, .screens > div, .thinking, .appbar, .intro > svg';
+  var PLAIN = 'h2, .bubble, .ai, .greet, .note, .hyp, .legend, .btn, .media, .beat, .screens, .thinking, .appbar, .intro > svg';
   [].slice.call(document.querySelectorAll(PLAIN.split(', ').map(function (s) { return 'main ' + s; }).join(', '))).forEach(function (el) {
     if (el.classList.contains('rv') || el.closest('.rv-card') || (el.parentElement && el.parentElement.closest('.beat'))) return;
     el.classList.add('rv', 'rv-plain');
@@ -50,6 +50,6 @@
         el.classList.add('in');
         next = start + (el.classList.contains('rv-card') ? 120 : 70);
       });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+  }, { rootMargin: '0px 0px -40px 0px', threshold: 0 });
   all.forEach(function (el) { io.observe(el); });
 })();
