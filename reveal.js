@@ -9,6 +9,12 @@
   var DOTS = ['#EC333C', '#FDBB1A', '#0DAE52', '#A04A93', '#0BA7DB'];
   var GREYS = ['#6B6B72', '#26262B', '#8A8F99', '#5E5E66', '#74747C'];
   var cycle = 0;
+  function rgb(h) { h = h.replace('#', ''); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function nearest(h) {   // closest logo colour (RGB distance)
+    var c = rgb(h), best = DOTS[0], bd = 1e9;
+    DOTS.forEach(function (d) { var e = rgb(d), dist = Math.pow(c[0] - e[0], 2) + Math.pow(c[1] - e[1], 2) + Math.pow(c[2] - e[2], 2); if (dist < bd) { bd = dist; best = d; } });
+    return best;
+  }
   var CARD = '.card, .cc, .lcard';
   var all = [];
 
@@ -18,6 +24,7 @@
     var tile = c.querySelector('.tile [stroke]');
     var col = tile ? tile.getAttribute('stroke').toUpperCase() : '';
     if (!col || GREYS.indexOf(col) > -1) col = DOTS[cycle++ % DOTS.length];
+    else col = nearest(col);   // only the five logo colours
     c.style.setProperty('--c', col);
     c.style.setProperty('--rr', getComputedStyle(c).borderTopLeftRadius || '22px');
     c.classList.add('rv', 'rv-card');
