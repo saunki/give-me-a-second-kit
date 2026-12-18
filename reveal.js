@@ -45,7 +45,7 @@
       .sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; })
       .forEach(function (el) {
         io.unobserve(el);
-        var start = Math.max(now, next);
+        var start = Math.min(Math.max(now, next), now + 500);   // stagger, but never lag far behind fast scrolling
         el.style.setProperty('--d', ((start - now) / 1000).toFixed(3) + 's');
         el.classList.add('in');
         next = start + (el.classList.contains('rv-card') ? 120 : 70);
