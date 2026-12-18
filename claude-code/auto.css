@@ -1,0 +1,42 @@
+/* Claude Code version additions. Loaded after ../style.css. Light UI only. */
+:root{--ink3:#74747C}
+.grow{flex:1}
+.appbar .back{color:var(--blue);text-decoration:none;font-size:15px;font-weight:600}
+.appbar .back:hover{text-decoration:underline}
+.cnote{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:22px;font-size:15px;color:var(--ink2)}
+h2{flex-wrap:wrap;align-items:center}
+h2 .stp{margin-left:auto;font-style:normal;background:var(--blue-l);color:#1B3E80;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;letter-spacing:.01em;text-transform:none}
+
+/* Claude Code card: light, never a dark terminal */
+.cc{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.cc .hd{display:flex;align-items:center;gap:10px;padding:16px 20px;background:#F7F8FA;border-bottom:1px solid var(--line);font-size:16px;font-weight:600;color:#3A3A40}
+.cc .cmd{margin:20px 20px 6px;border:1.5px solid #E3E6EB;border-radius:14px;padding:14px 16px;font-family:Consolas,'SF Mono',ui-monospace,monospace;font-size:18px;color:var(--ink);background:#FCFCFD;overflow-x:auto;white-space:nowrap}
+.cc .cmd i{font-style:normal;color:var(--blue)}
+.cc .ask{padding:10px 20px 8px;font-size:15px;color:var(--ink2)}
+.qa{display:flex;align-items:center;gap:14px;padding:11px 20px;border-top:1px solid var(--line);font-size:16px}
+.qa .q{flex:0 0 42%;color:var(--ink2)}
+.ans{background:var(--blue-l);color:var(--blue);border-radius:8px;padding:4px 10px;font-weight:600;font-size:15px}
+.qa.saved{color:#08773A;font-weight:600;gap:10px}
+.list li b{font-weight:600}
+
+/* pipeline */
+.pipe{display:flex;align-items:center;gap:16px;padding:14px 20px 14px 14px}
+.pipe .tx{flex:1;min-width:0}
+.pipe .t{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.pipe .s{font-size:15px;color:var(--ink2);margin-top:2px;line-height:1.35}
+.pipe .side{flex:0 0 260px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.pipe .tools{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.pipe .tools span{background:var(--chip);color:#44444A;border-radius:999px;padding:4px 11px;font-size:13px;font-weight:500;white-space:nowrap}
+.gate{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#08773A;text-align:right}
+.gate svg{flex:none}
+.gate.auto{color:var(--ink2);font-weight:500}
+.legend{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:15px;color:var(--ink2)}
+.legend .gl{display:flex;gap:6px;align-items:center;color:#08773A;font-weight:600}
+
+@media (max-width:640px){
+  h2 .stp{margin-left:0}
+  .qa{flex-wrap:wrap;gap:6px}.qa .q{flex:1 1 100%}
+  .pipe{flex-wrap:wrap}
+  .pipe .side{flex:1 1 100%;align-items:flex-start;padding-left:72px}
+  .pipe .tools,.gate{justify-content:flex-start;text-align:left}
+}
